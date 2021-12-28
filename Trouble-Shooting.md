@@ -35,6 +35,8 @@
 
 <br>
 
-### 하나의 빅 테이블 vs 여러개의 작은 테이블
+### One table vs Multiple tables
 
 <br>
+
+### MongoDB Schema Design
