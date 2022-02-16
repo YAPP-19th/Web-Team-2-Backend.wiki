@@ -11,7 +11,75 @@
 
 ### _💡 Join vs Subquery [지환]_
 
+<details>
+<summary> 펼쳐보기</summary>
+
+## 정리를 하게 된 배경
+
+→ 비슷한 역할을 하는 것 같은 두 기능이 무슨 차이가 있는지?
+
+→ 성능 상의 차이가 존재하는지에 대한 궁금증
+
+## 차이점과 사용법(개념)
+
+한줄로 요약해보면, 될 수 있으면 join을 사용하는 게 성능적으로 좋다.
+
+subquery의 경우에는 내부 쿼리만으로는 실행이 불가능하기 때문에 외부 쿼리문에 의존해야한다!
+
+```sql
+SELECT
+ name,
+ cost
+FROM product
+WHERE id =
+( SELECT product_id
+   FROM sale
+   WHERE price = 2000
+        AND product_id = product.id );
+```
+
+price가 2000인 친구들을 검색하는 subquery는 외부의 product.id를 계속해서 참조해야한다. 따라서 한번에 두개를 모두 들고와서 연산하는 join보다는 성능적으로 안좋을 수밖에 없다.
+
+하지만, subquery만이 가능한 것들이 존재한다.
+
+그렇다면 join으로 변경할 수 있는 것들과 subquery로 사용할 수 있는 것들을 정리해보자!
+
+### join과 subquery문 둘다 사용이 가능한 것 → join을 사용하자!
+
+스칼라 서브 쿼리 
+
+→ 그냥 join으로 변경이 가능하다.
+
+IN 연산자 안에 있는 서브 쿼리 
+
+→ 그냥 join으로 변경이 가능하다.
+
+NOT IN 연산자 안에 있는 서브 쿼리 
+
+→ NOT 대신 NULL을 사용함으로써 join으로 변경하자, JOIN하는 위치를 잘 지정해서 JOIN해주자
+
+EXISTS, NOT EXISTS 연산자 안의 상관관계 서브 쿼리 
+
+→ NOT 대신 NULL을 사용함으로써 join으로 변경하자, JOIN하는 위치를 잘 지정해서 JOIN해주자
+
+### subquery만 사용이 가능한 쿼리
+
+GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
+
+집계된 값을 반환하는 서브쿼리가 WHERE 절에 있을 때
+
+서브 쿼리가 ALL 연산자에 있을 때
+
+## 참고자료
+
+[https://kimsyoung.tistory.com/entry/SUBQUERY-와-JOIN-의-차이-上](https://kimsyoung.tistory.com/entry/SUBQUERY-%EC%99%80-JOIN-%EC%9D%98-%EC%B0%A8%EC%9D%B4-%E4%B8%8A)
+
+[https://kimsyoung.tistory.com/entry/SUBQUERY-와-JOIN-의-차이-下](https://kimsyoung.tistory.com/entry/SUBQUERY-%EC%99%80-JOIN-%EC%9D%98-%EC%B0%A8%EC%9D%B4-%E4%B8%8B)
+
+[https://kimsyoung.tistory.com/entry/서브-쿼리의-종류에는-무엇이-있을까](https://kimsyoung.tistory.com/entry/%EC%84%9C%EB%B8%8C-%EC%BF%BC%EB%A6%AC%EC%9D%98-%EC%A2%85%EB%A5%98%EC%97%90%EB%8A%94-%EB%AC%B4%EC%97%87%EC%9D%B4-%EC%9E%88%EC%9D%84%EA%B9%8C)
 <br>
+
+</details>
 
 ### _💡 Kotlin에서의 데이터 유효성 검증(@Valid, @field) [주현]_
 
