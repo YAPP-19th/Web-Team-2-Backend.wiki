@@ -95,6 +95,59 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
 
 ### _💡 Spring Data JPA - CascadeType.REMOVE vs orphanRemoval true [주현]_
 
+<details>
+<summary> 펼쳐보기</summary>
+
+### 정리를 하게 된 배경
+- JPA에서 연관 관계에 대해 추가, 삭제 등의 작업을 할 때 사용할 수 있는 옵션인 CascadeType, orphanRemoval 등의 차이점을 파악해보고 정확하게 사용하기 위해
+
+### 정리
+#### CascadeType.REMOVE
+- `CascadeType.REMOVE`는 부모 엔티티가 삭제되면 자식 엔티티도 같이 삭제
+- 부모가 자식의 삭제 생명 주기를 관리
+- 하지만 부모 엔티티가 자식 엔티티의 관계를 제거해도 자식 엔티티는 삭제되지 않고 그대로 유지됨
+
+#### CascadeType 타입
+```java
+package javax.persistence;
+
+public enum CascadeType {
+    ALL,
+    PERSIST,
+    MERGE,
+    REMOVE,
+    REFRESH,
+    DETACH;
+
+    private CascadeType() {
+    }
+}
+```
+
+#### orphanRemoval = true
+- `orphanRemoval = true` 설정 또한 부모 엔티티가 삭제되면 자식 엔티티도 삭제됨
+- 하지만 이 옵션은 부모 엔티티가 자식 엔티티의 관계를 제거하면 자식은 고아(orphan)로 취급되어 삭제됨
+
+```java
+/* 
+Team - Member이 1:N인 경우
+ - 1) 부모 엔티티를 삭제하는 경우
+ - 2) 부모 엔티티가 자식 엔티티의 관계를 제거하는 경우
+*/
+
+// 1)
+tempRepository.delete(team);
+
+// 2) CascadeType와는 다르게 orphanRemoval 설정의 경우 아래 쿼리에 대한 delete 쿼리문이 실행이 됨
+team.getMembers().remove(1);
+
+```
+
+### 참고
+- https://tecoble.techcourse.co.kr/post/2021-08-15-jpa-cascadetype-remove-vs-orphanremoval-true/
+
+</details>
+
 <br>
 
 ### _💡 RDBMS(PostgreSQL Self References Delete)[주현]_
@@ -124,8 +177,12 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
     - `create`: SessionFactory가 시작될 때 데이터베이스를 드랍하고, 생성된 DDL을 실행
     - `update`: 변경된 스키마 적용
     - `validate`: 변경된 스키마가 존재하면 출력하고 애플리케이션 종료
+
+### 참고
 - https://docs.spring.io/spring-boot/docs/1.1.0.M1/reference/html/howto-database-initialization.html
+
 </details>
+
 <br>
 
 ### 💡 ~ktlint 의존성 build fail(feat. Jenkins)~
