@@ -107,7 +107,11 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
 <summary> 펼쳐보기</summary>
 
 > spring.jpa.generate-ddl vs spring.jpa.hibernate.ddl-auto
+
+### 정리를 하게 된 배경
 - JPA에서 데이터베이스 초기화 전략에 대해 두 속성의 차이점에 대해 정확히 파악하고 올바르게 사용하고자 정리
+
+### 정리
 - spring.jpa.generate-ddl
   - true 로 설정 시 서버 시작 시 DDL을 생성하여 연동된 데이터베이스에 반영
   - default values는 false
