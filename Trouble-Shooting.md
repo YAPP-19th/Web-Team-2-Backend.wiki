@@ -77,9 +77,10 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
 [https://kimsyoung.tistory.com/entry/SUBQUERY-와-JOIN-의-차이-下](https://kimsyoung.tistory.com/entry/SUBQUERY-%EC%99%80-JOIN-%EC%9D%98-%EC%B0%A8%EC%9D%B4-%E4%B8%8B)
 
 [https://kimsyoung.tistory.com/entry/서브-쿼리의-종류에는-무엇이-있을까](https://kimsyoung.tistory.com/entry/%EC%84%9C%EB%B8%8C-%EC%BF%BC%EB%A6%AC%EC%9D%98-%EC%A2%85%EB%A5%98%EC%97%90%EB%8A%94-%EB%AC%B4%EC%97%87%EC%9D%B4-%EC%9E%88%EC%9D%84%EA%B9%8C)
-<br>
 
 </details>
+
+<br>
 
 ### _💡 Kotlin에서의 데이터 유효성 검증(@Valid, @field) [주현]_
 
