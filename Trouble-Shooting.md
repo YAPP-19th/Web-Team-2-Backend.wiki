@@ -5,15 +5,15 @@
 
 <br>
 
-### _💡 반복되는 코드에 대한 리팩토링 및 디자인 패턴 적용기 [주현]_
+### _💡 반복되는 코드에 대한 리팩토링 및 디자인 패턴 적용기 - ~주현~_
 
 <br>
 
-### _💡 JPA N+1 [주현]_
+### _💡 JPA N+1 - 주현_
 
 <br>
 
-### _💡 Join vs Subquery [지환]_
+### _💡 Join vs Subquery - ~지환~_
 
 <details>
 <summary> 펼쳐보기</summary>
@@ -86,19 +86,19 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
 
 <br>
 
-### _💡 Kotlin에서의 데이터 유효성 검증(@Valid, @field) [주현]_
+### _💡 Kotlin에서의 데이터 유효성 검증(@Valid, @field) - 주현_
 
 <br>
 
-### _💡 Spring Security - WebSecurity vs HttpSecurity [지환]_
+### _💡 Spring Security - WebSecurity vs HttpSecurity - 지환_
 
 <br>
 
-### _💡 Swagger2 vs Swagger3 [지환]_
+### _💡 Swagger2 vs Swagger3 - 지환_
 
 <br>
 
-### _💡 Spring Data JPA - CascadeType.REMOVE vs orphanRemoval true [주현]_
+### _💡 Spring Data JPA - CascadeType.REMOVE vs orphanRemoval true - 주현_
 
 <details>
 <summary> 펼쳐보기</summary>
@@ -155,12 +155,12 @@ team.getMembers().remove(1);
 
 <br>
 
-### _💡 RDBMS(PostgreSQL Self References Delete)[주현]_
+### _💡 RDBMS(PostgreSQL Self References Delete) - 주현_
 
 <br>
 
 
-### _💡 Hibernate - Database Initialization Strategy [주현]_
+### _💡 Hibernate - Database Initialization Strategy - 주현_
 <details>
 <summary> 펼쳐보기</summary>
 
@@ -194,8 +194,8 @@ team.getMembers().remove(1);
 
 <br>
 
-### _💡 One table vs Multiple tables [주현]_
+### _💡 One table vs Multiple tables - 주현_
 
 <br>
 
-### _💡 MongoDB Schema Design [지환]_
+### _💡 MongoDB Schema Design - 지환_
