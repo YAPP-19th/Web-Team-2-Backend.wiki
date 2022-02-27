@@ -74,6 +74,10 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
 
 서브 쿼리가 ALL 연산자에 있을 때
 
+- 왼쪽: join, 오른쪽: Subquery
+![image](https://user-images.githubusercontent.com/50076031/155868222-3d6dfcf5-0539-4012-92c2-2b7b3c1ac8ba.png)
+
+
 ## 참고자료
 
 [https://kimsyoung.tistory.com/entry/SUBQUERY-와-JOIN-의-차이-上](https://kimsyoung.tistory.com/entry/SUBQUERY-%EC%99%80-JOIN-%EC%9D%98-%EC%B0%A8%EC%9D%B4-%E4%B8%8A)
