@@ -160,7 +160,71 @@ team.getMembers().remove(1);
 <br>
 
 ### _💡 RDBMS(PostgreSQL Self References Delete) - 주현_
+<details>
+<summary> 펼쳐보기</summary>
 
+### 정리를 하게 된 배경
+- RDBMS인 PostgreSQL에서 Self References 하고 있는 테이블에 대해 삭제를 하는 방법에 대해 정리
+- 폴더(Folder) 테이블은 댓글/대댓글/대대댓글/... 등과 같이 무한 참조를 할 수 있는 구조로 본인의 테이블을 참조하는 구조
+- 테이블 구조
+![image](https://user-images.githubusercontent.com/50076031/156876461-3b5484da-6eb3-4487-a5ee-79d9e8b66996.png)
+
+### 정리
+- 문제 상황
+![image](https://user-images.githubusercontent.com/50076031/156876491-e86e9b0c-6bb9-43f0-b5b6-e8f9c2778f15.png)
+
+![image](https://user-images.githubusercontent.com/50076031/156876497-074f8d90-b645-4c43-9e68-b376b570da2d.png)
+
+- 해결
+1. 현재 FK 조회
+![image](https://user-images.githubusercontent.com/50076031/156876596-1278d100-3ccd-445b-985b-e5d445d25cde.png)
+
+```sql
+// Look up the current FK definition 
+SELECT pg_get_constraintdef(oid) AS constraint_def
+FROM   pg_constraint
+WHERE  conrelid = 'public.folder'::regclass  -- assuming public schema
+AND    conname = 'fkn0cjh1seljcp0mc4tj1ufh99m';
+
+-- result: "FOREIGN KEY (parent_id) REFERENCES folder(id)"
+```
+
+2. 테이블에서 DELETE CASCADE 속성 추가
+```sql
+ALTER TABLE folder
+	DROP CONSTRAINT fkn0cjh1seljcp0mc4tj1ufh99m,
+	ADD CONSTRAINT fkn0cjh1seljcp0mc4tj1ufh99m
+	FOREIGN KEY (parent_id) REFERENCES folder (id) ON DELETE CASCADE;
+	
+commit;
+``` 
+
+3. DELETE CASCADE 속성 확인(pgAdmin4 기준)
+- 테이블 > Constraints > FK 우클릭 > Properties ... 클릭
+- Action > On delete : CASCADE 확인
+![image](https://user-images.githubusercontent.com/50076031/156876606-e5ad12a7-6809-47c1-b5bc-a75a4fe3db42.png)
+
+4. M:N 중간 테이블인 account_folder 테이블도 위 과정 동일하게 설정
+```sql
+SELECT pg_get_constraintdef(oid) AS constraint_def
+FROM   pg_constraint
+WHERE  conrelid = 'public.account_folder'::regclass  -- assuming public schema
+AND    conname = 'fkq12fenyrw4agbqxdkoe9j9t0';
+
+-- "FOREIGN KEY (folder_id) REFERENCES folder(id)"
+
+ALTER TABLE account_folder
+	DROP CONSTRAINT fkq12fenyrw4agbqxdkoe9j9t0,
+	ADD CONSTRAINT fkq12fenyrw4agbqxdkoe9j9t0
+	FOREIGN KEY (folder_id) REFERENCES folder (id) ON DELETE CASCADE;
+
+commit;
+```
+
+### 참고
+- https://stackoverflow.com/questions/14182079/delete-rows-with-foreign-key-in-postgresql
+
+</details>
 <br>
 
 
