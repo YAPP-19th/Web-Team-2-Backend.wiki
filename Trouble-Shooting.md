@@ -95,6 +95,61 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
 <br>
 
 ### _💡 Spring Security - WebSecurity vs HttpSecurity - 지환_
+<details>
+<summary> 펼쳐보기</summary>
+
+## 정리를 하게 된 배경
+
+→ 프론트와의 CORS 설정에서 httpSecurity는 설정이 안되고, WebSecurity는 설정이 되는 이유?
+
+→ 비슷한 개념이지만, 가지고 있는 차이점이 무엇인지 궁금함.
+
+## 개념 & 해결 방법(선택 이유)
+
+WebSecurity가 HttpSecurity보다 상위 개념이다!
+
+→ 따라서, WebSecurity에서 endpoint를 `ignoring`한 경우에는 HttpSecurity를 고려하지 않는다!
+
+```java
+@Override
+public void configure(WebSecurity web) throws Exception {
+    web.ignoring().antMatchers("/health", "/health/**");
+}
+@Override
+public void configure(HttpSecurity http) throws Exception {
+     http.csrf().disable()
+        .authorizeRequests()
+        .antMatchers("/health", "/health/**").permitAll()
+        .anyRequest().authenticated();
+}
+```
+
+**WebSecurity**
+
+- Endpoints를 ignoring한 경우에는 Spring Security를 아예 무시해버린다.
+- `Spring Security Filter Chain을 우회`하고, 보안 컨텍스트가 설정되지 않는다!
+
+**HttpSecurity**
+
+- 해당 메소드에서 antMatchers를 통한 endpoints들은 authentication만을 무시한다.
+- Request들은 `Spring Security Filter Chain에서 허가`를 받아서 access가 가능하다!
+
+따라서, HttpSecurity를 사용하여 permitAll()을 진행한다면 **Spring Security Filter Chain을 거치기 때문에** **비용이 더 많이 든다.**
+
+만약, endpoint에 대해서 일반적인 취약점에 대하여 방어가 필요한 경우에는 HttpSecurity를 사용하면 된다.
+
+만약, authentication 목적을 가진 특정한 Request에 대해서만 무시하고 싶을 경우에는 WebSecurity를 사용하면 된다!
+
+→Security에는 인증말고도 다른 것에 대한 filter가 많기 때문에 Security를 통과할 필요가 없는 경우에는 WebSecurity를 사용하고, Security의 다른 filter들은 돌아야하지만, authentication에 관련해서 조정이 필요할 경우에는 HttpSecurity를 사용하면 된다고 이해하면 좋을듯!
+
+동시에 WebSecurity와 HttpSecurity를 설정한 경우에는 WebSecurity가 상위 개념이기 때문에 HttpSecurity에 대한 사항들은 적용되지 않는다!
+
+일반적으로는 login을 할 때나, public pages와 같은 **Authentication/Authorization을 할 필요가 없는** endpoint의 경우에는 HttpSecurity를 사용한다!
+
+## 참고문서
+
+[링크](https://ravthiru.medium.com/springboot-security-configuration-using-httpsecurity-vs-websecurity-1a7ec6a23273)
+</details>
 
 <br>
 
