@@ -90,8 +90,21 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
 
 <br>
 
-### _💡 Kotlin에서의 데이터 유효성 검증(@Valid, @field) - 주현_
+### _💡 GitHub-Actions를 활용한 CI/CD 구축 - 주현_
+<details>
+<summary> 펼쳐보기</summary>
 
+### 정리를 하게 된 배경
+- GitHub-Actions로 CI/CD를 구축할 때 매우 많은 삽질을 하였기 때문에 정리를 통해 되돌아보고자 함
+
+### 정리
+- 블로그 포스팅을 작성하였기 때문에 이로 대체하겠습니다.
+- https://zzang9ha.tistory.com/404
+</details>
+
+<br>
+
+### _💡 Kotlin에서의 데이터 유효성 검증(@Valid, @field) - 주현_
 <details>
 <summary> 펼쳐보기</summary>
 
