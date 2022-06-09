@@ -116,6 +116,7 @@ GROUP BY를 사용한 서브 쿼리가 FROM 절에 있을 때
   - Java에서 Lombok -> @Getter 등을 사용
 - 코틀린은 코드들이 자동으로 생성되기 때문에(getter/setter 등) 어디에 어노테이션을 적용할지 명시적으로 지정해주어야 한다.
   - Validation은 필드의 속성을 검증하기 때문에 @field: NotEmpty() 와 같은 방식으로 사용해야 한다.
+- 참고: https://unluckyjung.github.io//kotlin/spring/2022/06/06/kotlin-validation-annotation/
 
 </details>
 
