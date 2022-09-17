@@ -347,7 +347,7 @@ commit;
 
 ### 정리를 하게 된 배경
 - NoSQL 데이터베이스 테이블을 설계도중 하나의 테이블에 필드 및 리스트를 선언하여 I/O Call을 줄일지, 혹은 테이블을 분리하여 복잡도를 줄일지에 대한 고민
-- 결론: Embedding을 사용
+- 결론: I/O Call을 줄여 대용량 상황에서의 부하를 고려하여 Embedding을 사용
 
 ### 정리
 - Embedding(하나의 테이블에서 모든 것을 관리)
@@ -370,6 +370,7 @@ commit;
 
 ### 참고
 - https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/
+- https://zzang9ha.tistory.com/412
 - https://dev.gmarket.com/32
 
 </details>
