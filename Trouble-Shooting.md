@@ -346,6 +346,39 @@ commit;
 <br>
 
 ### _💡 One table vs Multiple tables - 주현_
+<details>
+<summary> 펼쳐보기</summary>
+
+> spring.jpa.generate-ddl vs spring.jpa.hibernate.ddl-auto
+
+### 정리를 하게 된 배경
+- NoSQL 데이터베이스 테이블을 설계도중 하나의 테이블에 필드 및 리스트를 선언하여 I/O Call을 줄일지, 혹은 테이블을 분리하여 복잡도를 줄일지에 대한 고민
+
+### 정리
+- Embedding(하나의 테이블에서 모든 것을 관리)
+  - 장점
+    - 단일 쿼리로 모든 관련 정보를 얻을 수 있음
+    - 어플리케이션 코드에 join이나 [$lookup](http://abit.ly/lja40h)과 같은 코드 구현을 피할 수 있음
+    - 단일 원자성의 작업으로 관련 정보들을 업데이트 가능
+  - 단점
+    - 많은 필드가 연관성이 없다면 documents가 커질수록 많은 오버헤드가 발생
+    - [MongoDB는 16MB의 Document Size 제한](https://abit.ly/1oywne)이 존재 -> 단일 도큐먼트에 많은 데이터를 저장할경우 잠재적으로 이러한 제한에 도달할 수 있음
+
+- Referencing(참조)
+  - 장점
+    - 데이터를 나누기에 보다 작은 도큐먼트 사이즈 유지가 가능
+    - 위에서 언급한 16MB 도큐먼트 사이즈 제한에 도달할 가능성이 낮음
+    - 자주 접근하지 않는 정보는 쿼리에 필요하지 않음
+    - 데이터 중복 감소
+  - 단점
+    - 관련 도큐먼트를 얻기위해 최소 두 번의 쿼리 혹은 [$lookup](http://abit.ly/lja40h)이 필요함 -> I/O Call 증가
+
+### 참고
+- https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/
+- https://dev.gmarket.com/32
+
+</details>
+
 
 <br>
 
